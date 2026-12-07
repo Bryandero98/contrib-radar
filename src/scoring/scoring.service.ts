@@ -9,6 +9,7 @@ import {
   countCompetingPrs,
 } from './signals/competing-prs.signal';
 import { assessStalenessSignal } from './signals/staleness.signal';
+import { assessUpForGrabsSignal } from './signals/up-for-grabs.signal';
 import { WEIGHTS } from './weights';
 
 export interface ScoringInput {
@@ -38,6 +39,7 @@ export class ScoringService {
       assessAssigneeSignal(issue),
       assessCompetingPrsSignal(issue),
       assessStalenessSignal(issue),
+      assessUpForGrabsSignal(issue),
       assessBlockingLabelsSignal(issue),
     ];
 
