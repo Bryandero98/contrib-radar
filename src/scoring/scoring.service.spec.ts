@@ -292,6 +292,19 @@ describe('ScoringService', () => {
       expect(result.score).toBe(0);
     });
 
+    it('boosts the score for issues labeled up-for-grabs', () => {
+      const result = service.score({
+        issue: baseIssue({
+          labels: ['up-for-grabs'],
+          updatedAt: daysAgo(10),
+        }),
+        sentiment: { label: 'neutral', rationale: 'No maintainer comments.' },
+      });
+
+      expect(result.score).toBe(100);
+      expect(reasonCodes(result.reasons)).toContain('UP_FOR_GRABS');
+    });
+
     it('orders reasons by absolute score impact, largest first', () => {
       const result = service.score({
         issue: baseIssue({ updatedAt: daysAgo(200), labels: ['wontfix'] }),

@@ -36,6 +36,10 @@ export const WEIGHTS = {
 
   blockingLabelPenalty: 50,
 
+  // An unblocked issue explicitly handed to the community scores higher
+  // than one nobody has signposted, so this is a bonus (negative penalty).
+  upForGrabsBonus: -15,
+
   sentimentDelta: {
     encouraged: 10,
     neutral: 0,
