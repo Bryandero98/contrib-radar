@@ -96,6 +96,24 @@ describe('GeminiClaimDecisionProvider', () => {
     expect((result as { comment: string }).comment).toHaveLength(600);
   });
 
+  it('sends the API key in a header, never in the URL', async () => {
+    process.env.GEMINI_API_KEY = 'test-key';
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValue(
+        geminiResponse({ decision: 'claim', comment: 'On it.' }),
+      );
+    global.fetch = fetchMock;
+
+    await provider.decide(candidate);
+
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).not.toContain('test-key');
+    expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe(
+      'test-key',
+    );
+  });
+
   it('delimits the untrusted issue title/body in the prompt sent to Gemini', async () => {
     process.env.GEMINI_API_KEY = 'test-key';
     const fetchMock = jest

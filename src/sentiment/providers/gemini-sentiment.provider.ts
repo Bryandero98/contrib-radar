@@ -83,9 +83,14 @@ export class GeminiSentimentProvider implements SentimentProvider {
 
     const prompt = this.buildPrompt(input);
 
-    const response = await fetch(`${GEMINI_GENERATE_URL}?key=${apiKey}`, {
+    // The key goes in a header, not the query string: URLs end up in proxy
+    // logs, error messages and traces, headers usually don't.
+    const response = await fetch(GEMINI_GENERATE_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
