@@ -63,7 +63,10 @@ describe('GeminiSentimentProvider', () => {
     });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toContain('generativelanguage.googleapis.com');
-    expect(url).toContain('key=test-key');
+    expect(url).not.toContain('test-key');
+    expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe(
+      'test-key',
+    );
     const body = JSON.parse(init.body as string) as {
       generationConfig: { responseMimeType: string; responseSchema: unknown };
     };
